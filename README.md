@@ -1,4 +1,4 @@
-# Racing Lagoon PT-BR • prévia 0.2
+# Racing Lagoon PT-BR • prévia 0.3
 
 Tradução parcial para PS1, SLPS-02038. A base desta compilação é a tradução inglesa v1.1 de Hilltop e equipe. Veja [os créditos completos](CREDITOS.md).
 
@@ -10,16 +10,19 @@ Aplique [o PPF3](Patches/Racing-Lagoon-PTBR.ppf) a uma cópia da imagem inglesa 
 
 SHA-256 da base inglesa — a1e5c2bc12a9aec67164be8713d00fc8d3eccc40ddfe34cd9c97925f29acc989
 
-SHA-256 do BIN PT-BR — ca2bedebefe7edbea854d5736c276ddbf99814df78b881f67ec9a537cec8df76
+SHA-256 do BIN PT-BR — 0939fa4e0e28f4979a0a42cafe695e9479c6b526e5ca367848f98c070da7b98d
 
 ## Cobertura
 
-97 mensagens de ajuda, opções e gerenciamento de dados em SYSTEM.BIN e 46 trechos da pista do Spencer e diálogos em EVENT.BIN, além de 29 rótulos de categorias e pistas. A maior parte do jogo permanece em inglês. A fonte foi adaptada em três bancos. Conferimos o til de cartão no emulador. A largura das letras, os diálogos e as categorias ainda precisam de testes em contexto. Os títulos gráficos dos menus permanecem em inglês.
+A prévia inclui 98 mensagens de sistema, 128 rótulos de menu, categorias e pistas, 46 registros de eventos e 156 trechos de campanha. Há repetições entre cenas. Essa contagem não representa um percentual da história.
 
-No PCSX ReARMed, testamos o início de um novo jogo até a escolha de slot, a troca de slot e o aviso de cartão ausente. Faltam validar gravação, escolhas, eventos e campanha.
+No PCSX ReARMed conferimos opções, som, criação de jogo sem cartão, identificação do piloto e diálogos do prólogo com Makoto, Akira e Kenzo. A campanha completa e a gravação em cartão ainda precisam de testes. Boa parte das falas, vídeos, títulos gráficos, barras laterais e comandos desenhados permanece em inglês. A fonte dos menus gráficos ainda não apresenta todos os acentos.
 
-![Novo jogo](Testes/rpt10.png)
-![Cartão ausente](Testes/rpt11.png)
+![Opções](Testes/op03.png)
+
+![Prólogo](Testes/intro03.png) ![Kenzo](Testes/k1.png)
+
+![Identificação](Testes/profile03.png)
 
 ## Compilação
 

@@ -121,6 +121,21 @@ with tmp.open('r+b') as f:
     if block[24+i]==254 and c!=254:raise ValueError((key,v))
     block[24+i]=c
   print(name,len(rows))
+ # Trechos de roteiro delimitados por tamanho. Preserva comandos adjacentes.
+ roteiro=json.loads((r/'Textos/campanha.json').read_text('utf8'))
+ for key,(size,text) in roteiro.items():
+  pos=int(key,16)
+  raw=cod(text,False)[2:].replace(bytes([233,4]),b'a').replace(bytes([223,233,1]),bytes([223]))
+  if len(raw)>size:raise ValueError((key,text))
+  for j,c in enumerate(raw.ljust(size,b'a')):
+   num,i=divmod(pos+j,2048)
+   sector=48277+num
+   if sector not in changes:
+    f.seek(sector*2352)
+    changes[sector]=bytearray(f.read(2352))
+   if changes[sector][24+i] in (254,255,233,235,234):raise ValueError(key)
+   changes[sector][24+i]=c
+ print('Campanha',len(roteiro))
  for sector,block in changes.items():
   f.seek(sector*2352)
   f.write(fix(block))
