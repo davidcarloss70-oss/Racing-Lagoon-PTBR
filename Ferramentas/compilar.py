@@ -4,13 +4,42 @@ r=Path(__file__).resolve().parents[1]
 src=r/'ROM/Racing Lagoon (English v1.1).bin'
 if hashlib.file_digest(src.open('rb'),'sha256').hexdigest()!='a1e5c2bc12a9aec67164be8713d00fc8d3eccc40ddfe34cd9c97925f29acc989':
  raise ValueError('Base inglesa v1.1 diferente')
-def cod(v):
+import unicodedata
+acentos='áéíóúãõçêôâàÉÁÓ'
+def fonte(f,base):
+ for index,ch in enumerate(acentos):
+  letra,sinal=unicodedata.normalize('NFD',ch)
+  k=ord(letra)-(61 if letra.islower() else 55)
+  f.seek(base*2352+24+k*30)
+  bits=int.from_bytes(f.read(30),'big')
+  mat=[[(bits>>(238-2*(y*10+x)))&3 for x in range(10)] for y in range(12)]
+  if letra=='i':mat[:4]=[[0]*10 for _ in range(4)]
+  if ch=='ç':
+   mat[10][4]=1;mat[11][2:5]=[1,1,1]
+  else:
+   shapes={769:['    XX','   XX '],768:[' XX','  XX'],770:['   XX','  X  X'],771:['  XX  X',' X  XX']}
+   for y,row in enumerate(shapes[ord(sinal)]):
+    for x,c in enumerate(row):
+     if c=='X':mat[y+(2 if letra.islower() else 0)][x]=1
+  value=0
+  for row in mat:
+   for pixel in row:value=value*4+pixel
+  for j,c in enumerate(value.to_bytes(30,'big')):
+   n,i=divmod((128+index)*30+j,2048)
+   sector=base+n
+   if sector not in changes:
+    f.seek(sector*2352);changes[sector]=bytearray(f.read(2352))
+   changes[sector][24+i]=c
+def cod(v,sistema):
  out=bytearray(b'\xe9\x01')
  for c in v:
   if c.isascii() and c.isalpha():out.append(ord(c)-(61 if c.islower() else 55))
+  elif c in acentos:out.append(128+acentos.index(c))
+  elif c=='!':out.extend(bytes([209,34]))
+  elif c==',':out.extend(bytes([216,45]))
   elif c.isdigit():out.append(int(c))
   else:out.extend({' ':b'\xe9\x04','|':b'\xdf\xe9\x01','?':b'\xd1\x2c','.':b'\xd2\x36'}[c])
- if v.endswith('?'):out.extend(bytes.fromhex('dfe9141c2c30dfe914172432'))
+ if sistema and v.endswith('?'):out.extend(bytes.fromhex('dfe9141c2c30dfe914178532'))
  return out
 F={};B={};T={}
 for i in range(256):
@@ -49,18 +78,35 @@ tmp=dest.with_suffix('.tmp')
 shutil.copyfile(src,tmp)
 changes={}
 with tmp.open('r+b') as f:
+ for base in [11954,40848,48277]:fonte(f,base)
+ # Rótulos ASCII das categorias e pistas.
+ labels=json.loads((r/'Textos/categorias.json').read_text('utf8'))
+ for key,text in labels.items():
+  at=int(key,16)
+  sector=46839+at//2048
+  if sector not in changes:
+   f.seek(sector*2352);changes[sector]=bytearray(f.read(2352))
+  block=changes[sector]
+  i=24+at%2048
+  j=block.index(0,i)
+  value=text.encode('ascii')
+  if len(value)>j-i:raise ValueError(text)
+  block[i:j]=value.ljust(j-i,bytes(1))
  for name,lba in [('sistema',46839),('eventos',48277)]:
   rows=json.loads((r/'Textos'/(name+'.json')).read_text('utf8'))
   for key,v in rows.items():
    pos=int(key,16)
-   raw=cod(v)
+   raw=cod(v,name=='sistema')
    if name=='eventos':
     raw=raw[2:].replace(b'\xe9\x04',b'a').replace(b'\xdf\xe9\x01',b'\xdf')
    f.seek((lba+pos//2048)*2352)
    original=b''.join(f.read(2352)[24:2072] for _ in range(2))[pos%2048:]
    limit=original.index(254)
+   if original.startswith(bytes([226,227,223])):raw=original[:3]+raw
    if len(raw)>limit:raise ValueError((key,v))
+   if key=='e26ba':raw.extend(original[limit-2:limit])
    gap=limit-len(raw)
+   if gap<0:raise ValueError(key)
    if name=='sistema':
     # Avancos horizontais invisiveis e quebra final para comprimentos impares.
     raw+=bytes([233,1])*(gap//2)+bytes([223])*(gap%2)
@@ -84,3 +130,33 @@ with tmp.open('r+b') as f:
 tmp.replace(dest)
 dest.with_suffix('.cue').write_text(src.with_suffix('.cue').read_text().replace(src.name,dest.name),'ascii')
 print('Setores conferidos',len(changes))
+
+# PPF3 incremental, destinado apenas à base inglesa verificada acima.
+patch=r/'Patches/Racing-Lagoon-PTBR.ppf'
+patch.parent.mkdir(exist_ok=True)
+ppf=bytearray(b'PPF30\x02'+b'Racing Lagoon PTBR - requer English v1.1'.ljust(50)+bytes(4))
+with src.open('rb') as orig:
+ for sector,block in sorted(changes.items()):
+  orig.seek(sector*2352)
+  before=orig.read(2352)
+  i=0
+  while i<len(block):
+   if before[i]==block[i]:
+    i+=1
+    continue
+   j=i+1
+   while j<len(block) and j-i<255 and before[j]!=block[j]:j+=1
+   ppf.extend(struct.pack('<QB',sector*2352+i,j-i)+block[i:j])
+   i=j
+h=hashlib.sha256()
+with src.open('rb') as orig:
+ i=60
+ while i<len(ppf):
+  pos,n=struct.unpack_from('<QB',ppf,i);i+=9
+  while orig.tell()<pos:h.update(orig.read(min(1048576,pos-orig.tell())))
+  h.update(ppf[i:i+n]);orig.seek(n,1);i+=n
+ while chunk:=orig.read(1048576):h.update(chunk)
+with dest.open('rb') as img:
+ if h.digest()!=hashlib.file_digest(img,'sha256').digest():raise ValueError('Patch divergente')
+patch.write_bytes(ppf)
+print('PPF verificado',h.hexdigest())
