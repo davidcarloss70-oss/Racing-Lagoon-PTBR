@@ -34,6 +34,7 @@ def cod(v,sistema):
  out=bytearray(b'\xe9\x01')
  for c in v:
   if c.isascii() and c.isalpha():out.append(ord(c)-(61 if c.islower() else 55))
+  elif c==chr(39):out.extend(bytes([210,28]))
   elif c in acentos:out.append(128+acentos.index(c))
   elif c=='!':out.extend(bytes([209,34]))
   elif c==',':out.extend(bytes([216,45]))
@@ -136,6 +137,10 @@ with tmp.open('r+b') as f:
    if changes[sector][24+i] in (254,255,233,235,234):raise ValueError(key)
    changes[sector][24+i]=c
  print('Campanha',len(roteiro))
+ from menus import menus
+ menus(f,r,changes)
+ from video import video
+ video(f,r,changes)
  for sector,block in changes.items():
   f.seek(sector*2352)
   f.write(fix(block))

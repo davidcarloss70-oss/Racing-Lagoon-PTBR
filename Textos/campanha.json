@@ -557,7 +557,7 @@
   ],
   "0x1e28a95": [
     37,
-    "Kenzo|Viu o carro do Keisuke?|GRA"
+    "Kenzo|Viu o carro do Keisuke?|   GRA"
   ],
   "0x1e28abc": [
     46,
@@ -593,7 +593,7 @@
   ],
   "0x1e28c6e": [
     24,
-    "Kenzo|Ele pilota o GRA"
+    "Kenzo|Ele pilota o   GRA"
   ],
   "0x1e28c88": [
     19,
@@ -622,5 +622,497 @@
   "0x1e0680f": [
     10,
     "SEXO M"
+  ],
+  "0x250d4ae": [
+    54,
+    "Talvez tenha algo a ver|com os NightRACERS."
+  ],
+  "0x250d4e9": [
+    48,
+    "Kenzo sabia tudo sobre|os irmãos Ishikawa."
+  ],
+  "0x250d51b": [
+    54,
+    "Devem estar rodando pelos|pontos de encontro."
+  ],
+  "0x250d553": [
+    70,
+    "Podem ir no Johnny's,|em Chinatown, Bay Lagoon|ou até Honmoku."
+  ],
+  "0x250d59d": [
+    90,
+    "No painel, o manual do novato.|Joguei ali depois que Kenzo|me deu o livro."
+  ],
+  "0x250d5f9": [
+    82,
+    "As páginas importantes estão|gastas e manchadas. Ele deve|ter lido muitas vezes."
+  ],
+  "0x250d64f": [
+    77,
+    "Ele sublinhou quase tudo.|Até as margens estão|cheias de rabiscos."
+  ],
+  "0x250d69f": [
+    25,
+    "Direção para iniciantes"
+  ],
+  "0x250d6cd": [
+    5,
+    "Guiar"
+  ],
+  "0x250d6df": [
+    10,
+    "Acelerar"
+  ],
+  "0x250d6f6": [
+    5,
+    "Frear"
+  ],
+  "0x250d708": [
+    7,
+    "Ré"
+  ],
+  "0x250d71c": [
+    9,
+    "Freio M."
+  ],
+  "0x250d737": [
+    10,
+    "Farol alto"
+  ],
+  "0x250d744": [
+    15,
+    "Iniciar racha"
+  ],
+  "0x250d756": [
+    12,
+    "Botão START"
+  ],
+  "0x250d765": [
+    38,
+    "Dados e|MachineCOMPLETE|Botão SELECT"
+  ],
+  "0x250d78e": [
+    13,
+    "Mudar cursor"
+  ],
+  "0x250d7a0": [
+    21,
+    "Vou ajudar Kenzo."
+  ],
+  "0x250d7b7": [
+    30,
+    "Devo isso a ele."
+  ],
+  "0x250d7d9": [
+    66,
+    "Torre Bay Lagoon.|A obra parou quando|a bolha estourou."
+  ],
+  "0x250d81d": [
+    44,
+    "Ficou abandonada.|E assim vai ficar."
+  ],
+  "0x250d84b": [
+    44,
+    "Os holofotes cortam|a noite em vão."
+  ],
+  "0x250d879": [
+    27,
+    "Ninguém, como sempre."
+  ],
+  "0x250d898": [
+    85,
+    "A rodovia fecha à noite.|Ikki só deve voltar|de manhã."
+  ],
+  "0x250d8ef": [
+    29,
+    "Onde será que ele está?"
+  ],
+  "0x250d953": [
+    68,
+    "Foi o que Ikki me disse.|Quem sabe um dia eu|pegue o jeito."
+  ],
+  "0x250d9df": [
+    20,
+    "Corrida informal"
+  ],
+  "0x250d9f6": [
+    8,
+    "Teste"
+  ],
+  "0x250da0c": [
+    13,
+    "Banco Wakaba"
+  ],
+  "0x250da1f": [
+    15,
+    "CAIXA ELETR."
+  ],
+  "0x250da54": [
+    44,
+    "Fiquei ali tomando|um café frio."
+  ],
+  "0x250da82": [
+    34,
+    "Os NightRACERS nem vieram."
+  ],
+  "0x250daa6": [
+    85,
+    "No fundo da xícara, só achei|meu orgulho ferido e o olhar|furioso da garçonete."
+  ],
+  "0x250daff": [
+    69,
+    "Johnny's é o esconderijo|dos pilotos de rua|na madrugada."
+  ],
+  "0x250db46": [
+    40,
+    "Mas não há NightRACERS aqui."
+  ],
+  "0x250db70": [
+    13,
+    "Makoto|Ei!"
+  ],
+  "0x250db85": [
+    46,
+    "Vou ficar aqui de olho|no Keisuke!"
+  ],
+  "0x250dbb5": [
+    33,
+    "Ele vai pagar, você vai ver!"
+  ],
+  "0x250dbda": [
+    64,
+    "Acha mesmo que vai achar|Akira e Keisuke assim?"
+  ],
+  "0x250dc40": [
+    43,
+    "Uma hora eles vão aparecer."
+  ],
+  "0x250dc6d": [
+    55,
+    "Faça do seu jeito.|Eu resolvo do meu!"
+  ],
+  "0x250dca9": [
+    22,
+    "Esse cara é demais."
+  ],
+  "0x250dcc5": [
+    40,
+    "Ainda espera para dar|o bote?"
+  ],
+  "0x250dcef": [
+    66,
+    "Makoto|E aí! Deixa comigo!|Vou pegar esses caras!"
+  ],
+  "0x250dd36": [
+    15,
+    "Você que sabe."
+  ],
+  "0x250dd52": [
+    50,
+    "!|Muito prazer,|dupla de fracassados!"
+  ],
+  "0x250dd94": [
+    36,
+    "!|Esqueça o esquentadinho."
+  ],
+  "0x250ddba": [
+    22,
+    "Quer correr, né?"
+  ],
+  "0x250ddd3": [
+    20,
+    "Corrida informal"
+  ],
+  "0x250ddf3": [
+    13,
+    "Yuka, Micro"
+  ],
+  "0x250de02": [
+    58,
+    "GT. Ela se orgulha de nunca|ter amassado o carro."
+  ],
+  "0x250de3e": [
+    60,
+    "Deixaram o carro aqui|com a porta destrancada."
+  ],
+  "0x250de7e": [
+    49,
+    "A área dos NightRACERS|fica perto daqui."
+  ],
+  "0x250df00": [
+    27,
+    "Sabe como funciona, né?"
+  ],
+  "0x250df3e": [
+    14,
+    "Encarar"
+  ],
+  "0x250dfc4": [
+    36,
+    "Que diabos você veio|fazer aqui?"
+  ],
+  "0x250dfee": [
+    61,
+    "Ontem havia limusines|no cais de Bay Lagoon."
+  ],
+  "0x250e02d": [
+    60,
+    "Kenzo dizia que um dia|ia comprar uma."
+  ],
+  "0x250e06b": [
+    51,
+    "Mas teria que trocar|o banco do motorista."
+  ],
+  "0x250e0c4": [
+    39,
+    "Ancient Bay.|Venho aqui toda noite."
+  ],
+  "0x250e0ee": [
+    27,
+    "Nem sei por quê."
+  ],
+  "0x250e10d": [
+    71,
+    "Como balas em disparada...|Piscam os faróis...|Querem um racha."
+  ],
+  "0x250e156": [
+    77,
+    "Na rua, pilotos de olho|nas recompensas piscam|os faróis pra você."
+  ],
+  "0x250e1a5": [
+    62,
+    "Se uma hiena faminta te|desafia, não há saída."
+  ],
+  "0x250e1ed": [
+    20,
+    "EMBOSCADA!"
+  ],
+  "0x250e20a": [
+    75,
+    "Nada contra você, mas os|NightRACERS me pediram|pra te distrair!"
+  ],
+  "0x250e257": [
+    47,
+    "Sei que não é da minha conta,|mas..."
+  ],
+  "0x250e288": [
+    79,
+    "Keisuke discutia com uma|garota da BLR na roda|gigante fora da cidade!"
+  ],
+  "0x250e2d9": [
+    52,
+    "É melhor ir até lá|dar uma olhada."
+  ],
+  "0x250e311": [
+    95,
+    "Uma garota da BLR? Yuka Suzuki?|A roda gigante fora da cidade...|A Cosmic Big Wheel?"
+  ],
+  "0x250e372": [
+    41,
+    "E Kenzo está no cemitério."
+  ],
+  "0x250e39d": [
+    27,
+    "O que está acontecendo?"
+  ],
+  "0x250e3b9": [
+    37,
+    "Como sou legal,|aqui vai uma dica"
+  ],
+  "0x250e3e1": [
+    59,
+    "Salve o jogo no posto|perto da Marine Tower."
+  ],
+  "0x250e441": [
+    50,
+    "Keisuke|Uau! Nem acredito|que deu certo!"
+  ],
+  "0x250e475": [
+    64,
+    "Shinsuke|Hehehe...|Vai ser uma noite|e tanto, mano!"
+  ],
+  "0x250e4b6": [
+    63,
+    "Keisuke|Hora de ir pra festa!|Depois cuidamos dela."
+  ],
+  "0x250e4fe": [
+    9,
+    "Ufa..."
+  ],
+  "0x250e509": [
+    26,
+    "Acho que despistamos!"
+  ],
+  "0x250e52d": [
+    48,
+    "!|Vou procurar o carro|do Keisuke aqui!"
+  ],
+  "0x250e55f": [
+    68,
+    "Aposto que os Ishikawa|estão rodando pela cidade!"
+  ],
+  "0x250e5a5": [
+    80,
+    "Vão passar por todos os|pontos de encontro pra|se exibir pra todo mundo!"
+  ],
+  "0x250e5f6": [
+    59,
+    "Kenzo|Ah! Você já passou|na Cosmic Big Wheel?"
+  ],
+  "0x250e633": [
+    13,
+    "É o Micro"
+  ],
+  "0x250e642": [
+    20,
+    "GT da Yuka ali!"
+  ],
+  "0x250e658": [
+    78,
+    "Foi lá que tudo começou...|Droga! Como deixei isso|acontecer com ela?"
+  ],
+  "0x250e6a7": [
+    51,
+    "Kenzo|Vou tirar a Yuka dessa!|Eu juro!"
+  ],
+  "0x250e6e0": [
+    31,
+    "Você tem estilo, mas seu"
+  ],
+  "0x250e701": [
+    20,
+    " já diz tudo"
+  ],
+  "0x250e72b": [
+    77,
+    "Posso ensinar muita coisa|sobre corridas.|E aí, bonitão?"
+  ],
+  "0x250e77a": [
+    18,
+    "Ouvir as dicas?"
+  ],
+  "0x250e78f": [
+    8,
+    "Ensine"
+  ],
+  "0x250e79a": [
+    11,
+    "Não quero"
+  ],
+  "0x250e7ab": [
+    70,
+    "Vou começar pelas pistas|mais importantes de|Yokohama Sul."
+  ],
+  "0x250e7f3": [
+    21,
+    "São seis pistas"
+  ],
+  "0x250e80b": [
+    61,
+    "Bay Lagoon, Honmoku, Yamashita|Main, Stadium e Graveyard."
+  ],
+  "0x250e84a": [
+    77,
+    "A faixa em que seu rival|estiver determina o sentido|da corrida."
+  ],
+  "0x250e899": [
+    91,
+    "Domine uma pista primeiro.|Depois desafie os mais|fracos, como um Wagon660."
+  ],
+  "0x250e8fa": [
+    43,
+    "Aprenda também a desistir|da corrida."
+  ],
+  "0x250e927": [
+    95,
+    "Se o rival estiver muito|acima do seu nível e você|quiser admitir a derrota..."
+  ],
+  "0x250e988": [
+    42,
+    "Aperte START para pausar|a corrida."
+  ],
+  "0x250e9b4": [
+    81,
+    "Use cima ou baixo para|escolher GIVE UP e aperte|START para desistir."
+  ],
+  "0x250ea07": [
+    84,
+    "Em grandes corridas, você|precisa pilotar por 90 segundos|antes de desistir."
+  ],
+  "0x250ea5d": [
+    64,
+    "Na pausa, você também|encontra a opção VIBRATION."
+  ],
+  "0x250ea9f": [
+    62,
+    "Ela liga ou desliga a vibração|do controle DualShock."
+  ],
+  "0x250eadf": [
+    86,
+    "Também dá para ajustar o brilho.|Se a pista estiver escura,|aumente BRIGHTNESS."
+  ],
+  "0x250eb37": [
+    82,
+    "Assim fica mais fácil ver|as curvas. Uma boa dica|para quem está começando."
+  ],
+  "0x250eb8b": [
+    80,
+    "Também há REPLAY SKIP.|Com essa opção você pula|a maioria dos replays."
+  ],
+  "0x250ebdd": [
+    28,
+    "Ufa!|Vamos em frente..."
+  ],
+  "0x250ebff": [
+    79,
+    "Nas disputas, você verá|Fastest Lap na tela.|É a volta mais rápida."
+  ],
+  "0x250ec50": [
+    53,
+    "Esse é o melhor tempo|de volta nessa pista."
+  ],
+  "0x250ec87": [
+    64,
+    "Em vermelho, o recorde|pertence a outro piloto."
+  ],
+  "0x250ecc9": [
+    58,
+    "Em branco, o recorde é seu."
+  ],
+  "0x250ed09": [
+    57,
+    "Agora, uma dica para|pilotos experientes"
+  ],
+  "0x250ed45": [
+    28,
+    "Handicap Time. Anote!"
+  ],
+  "0x250ed63": [
+    82,
+    "Se largar depois do rival,|você acumula tempo|de desvantagem."
+  ],
+  "0x250edb7": [
+    87,
+    "Quanto maior a desvantagem|ao terminar a corrida, maior|será o seu HANDICAP BONUS."
+  ],
+  "0x250ee10": [
+    19,
+    "Chega de papo."
+  ],
+  "0x250ee25": [
+    32,
+    "Que tal um duelo?"
+  ],
+  "0x250ee48": [
+    11,
+    "Aceitar"
+  ],
+  "0x250ee61": [
+    91,
+    "Até que você é bonitinho.|Hoje eu ensino o que quiser!|Já sabe onde me achar."
+  ],
+  "0x250e719": [
+    16,
+    "NOVAAAATO!"
   ]
 }
