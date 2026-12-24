@@ -81,10 +81,14 @@ def legendar(raw,n,text,h,top):
  return struct.pack('<H',(cont+extra+63)//64*32)+raw[2:8]+out.tobytes(),corte
 
 def video(f,r,changes):
- subs=json.loads((r/'Textos/legendas.json').read_text('utf8'))
+ for base,quantidade,nome in [(193154,14884,'legendas'),(208038,13544,'demonstracao')]:
+  subs=json.loads((r/'Textos'/(nome+'.json')).read_text('utf8'))
+  traduzir(f,changes,base,quantidade,subs)
+
+def traduzir(f,changes,base,quantidade,subs):
  frames=0;maximo=0
- f.seek(193154*2352)
- for lba in range(193154,193154+14884):
+ f.seek(base*2352)
+ for lba in range(base,base+quantidade):
   s=f.read(2352)
   if s[24:28]!=b'\x60\x01\x01\x80':continue
   j,n,i,length=struct.unpack_from('<HHII',s,28)

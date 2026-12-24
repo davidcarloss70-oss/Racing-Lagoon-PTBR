@@ -5,31 +5,41 @@ src=r/'ROM/Racing Lagoon (English v1.1).bin'
 if hashlib.file_digest(src.open('rb'),'sha256').hexdigest()!='a1e5c2bc12a9aec67164be8713d00fc8d3eccc40ddfe34cd9c97925f29acc989':
  raise ValueError('Base inglesa v1.1 diferente')
 import unicodedata
-acentos='áéíóúãõçêôâàÉÁÓ'
+from roteiro import roteiro,ACENTOS as acentos
+def gravar(f,base,index,mat):
+ value=0
+ for row in mat:
+  for pixel in row:value=value*4+pixel
+ for j,c in enumerate(value.to_bytes(30,'big')):
+  n,i=divmod((128+index)*30+j,2048)
+  sector=base+n
+  if sector not in changes:
+   f.seek(sector*2352);changes[sector]=bytearray(f.read(2352))
+  changes[sector][24+i]=c
 def fonte(f,base):
  for index,ch in enumerate(acentos):
+  if ch in 'ºª':
+   # Ordinais: desenho próprio, pequeno e alto.
+   mat=[[0]*10 for _ in range(12)]
+   for y,row in enumerate([' XX','X  X','X  X',' XX'] if ch=='º' else [' XX','   X',' XXX','X  X',' XXX']):
+    for x,c in enumerate(row):
+     if c=='X':mat[y+1][x]=1
+   gravar(f,base,index,mat)
+   continue
   letra,sinal=unicodedata.normalize('NFD',ch)
   k=ord(letra)-(61 if letra.islower() else 55)
   f.seek(base*2352+24+k*30)
   bits=int.from_bytes(f.read(30),'big')
   mat=[[(bits>>(238-2*(y*10+x)))&3 for x in range(10)] for y in range(12)]
   if letra=='i':mat[:4]=[[0]*10 for _ in range(4)]
-  if ch=='ç':
+  if ch in 'çÇ':
    mat[10][4]=1;mat[11][2:5]=[1,1,1]
   else:
    shapes={769:['    XX','   XX '],768:[' XX','  XX'],770:['   XX','  X  X'],771:['  XX  X',' X  XX']}
    for y,row in enumerate(shapes[ord(sinal)]):
     for x,c in enumerate(row):
      if c=='X':mat[y+(2 if letra.islower() else 0)][x]=1
-  value=0
-  for row in mat:
-   for pixel in row:value=value*4+pixel
-  for j,c in enumerate(value.to_bytes(30,'big')):
-   n,i=divmod((128+index)*30+j,2048)
-   sector=base+n
-   if sector not in changes:
-    f.seek(sector*2352);changes[sector]=bytearray(f.read(2352))
-   changes[sector][24+i]=c
+  gravar(f,base,index,mat)
 def cod(v,sistema):
  out=bytearray(b'\xe9\x01')
  for c in v:
@@ -93,7 +103,7 @@ with tmp.open('r+b') as f:
   value=text.encode('ascii')
   if len(value)>j-i:raise ValueError(text)
   block[i:j]=value.ljust(j-i,bytes(1))
- for name,lba in [('sistema',46839),('eventos',48277)]:
+ for name,lba in [('sistema',46839)]:
   rows=json.loads((r/'Textos'/(name+'.json')).read_text('utf8'))
   for key,v in rows.items():
    pos=int(key,16)
@@ -122,9 +132,9 @@ with tmp.open('r+b') as f:
     if block[24+i]==254 and c!=254:raise ValueError((key,v))
     block[24+i]=c
   print(name,len(rows))
- # Trechos de roteiro delimitados por tamanho. Preserva comandos adjacentes.
- roteiro=json.loads((r/'Textos/campanha.json').read_text('utf8'))
- for key,(size,text) in roteiro.items():
+ # Textos curtos de menu que ficam no EVENT.BIN, fora das cenas.
+ avulsos=json.loads((r/'Textos/avulsos.json').read_text('utf8'))
+ for key,(size,text) in avulsos.items():
   pos=int(key,16)
   raw=cod(text,False)[2:].replace(bytes([233,4]),b'a').replace(bytes([223,233,1]),bytes([223]))
   if len(raw)>size:raise ValueError((key,text))
@@ -136,9 +146,13 @@ with tmp.open('r+b') as f:
     changes[sector]=bytearray(f.read(2352))
    if changes[sector][24+i] in (254,255,233,235,234):raise ValueError(key)
    changes[sector][24+i]=c
- print('Campanha',len(roteiro))
+ # Roteiro completo, cena por cena (Textos/roteiro.json).
+ avisos=roteiro(f,r,changes)
+ (r/'Edicoes/avisos-leiaute.txt').write_text('\n'.join(map(str,avisos)),'utf-8')
  from menus import menus
  menus(f,r,changes)
+ from resultado import resultado
+ resultado(f,r,changes)
  from video import video
  video(f,r,changes)
  for sector,block in changes.items():

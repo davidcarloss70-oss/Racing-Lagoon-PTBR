@@ -1,6 +1,6 @@
 # Racing Lagoon PT-BR
 
-Projeto de davidcarloss70-oss com assistência do ChatGPT/Codex.
+Projeto de davidcarloss70-oss com assistência do ChatGPT/Codex (ferramentas, menus, vídeos e primeiras falas) e do Claude Code (roteiro completo, compilador por cena e editor).
 
 Base técnica e referência de tradução utilizada com esta edição local — Racing Lagoon English Patch v1.1, de [Hilltop](https://www.patreon.com/hilltopworks) e equipe. Créditos conforme o README incluído na pasta ROM.
 

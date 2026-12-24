@@ -126,5 +126,9 @@
   "0x57558": "tempo:",
   "0x5753c": "Concluido",
   "0x571a4": "CARTAO",
-  "0x57574": "CARTAO"
+  "0x57574": "CARTAO",
+  "0x71cb0": "REPLAYS",
+  "0x71ccc": "VAZIO",
+  "0x72390": "LER CARRO J1",
+  "0x723a4": "LER CARRO J2"
 }

@@ -37,6 +37,19 @@ with (root/'ROM/Racing Lagoon (English v1.1).bin').open('rb') as original, (root
    assert j<n and size<=n*2016 and b[40:44]==a[40:44]
    frames.add(id)
  assert frames==set(range(856,1448)) and audio==930
+ original.seek(208038*2352)
+ novo.seek(original.tell())
+ demo=set()
+ for i in range(13544):
+  a=original.read(2352);b=novo.read(2352)
+  if a[18]&4:assert a==b
+  if a!=b:
+   assert a[:36]==b[:36] and a[24:28]==bytes.fromhex('60010180')
+   j,n,id,size=struct.unpack_from('<HHII',b,28)
+   assert j<n and size<=n*2016 and b[40:44]==a[40:44]
+   demo.add(id)
+ assert demo==set(range(72,150))
+ print('Demonstração',len(demo))
  novo.seek(0)
  print('PPF OK',hashlib.file_digest(novo,'sha256').hexdigest())
  print('Abertura:',len(frames),'quadros alterados e',audio,'setores de áudio intactos')
